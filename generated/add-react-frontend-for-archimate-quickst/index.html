@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArchiMate Quickstart</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>ArchiMate Quickstart</h1>
+    <p class="subtitle">Explore the elements of the architecture model.</p>
+  </header>
+  <section class="controls">
+    <input id="search" type="search" placeholder="Search elements..." aria-label="Search elements">
+    <div id="filters" class="filters" role="group" aria-label="Filter by type"></div>
+  </section>
+  <main>
+    <div id="layers" class="layers"></div>
+    <aside id="details" class="details">
+      <h2>Details</h2>
+      <p class="muted">Select an element to see its details.</p>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
