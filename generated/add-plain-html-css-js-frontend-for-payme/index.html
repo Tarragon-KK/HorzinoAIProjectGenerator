@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payments Framework</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Payments Framework</h1>
+    <p class="subtitle">Record and track payments locally in your browser.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>New payment</h2>
+      <form id="payment-form" novalidate>
+        <label>Payee
+          <input type="text" id="payee" required maxlength="80" placeholder="e.g. Acme Ltd">
+        </label>
+        <label>Amount
+          <input type="number" id="amount" required min="0.01" step="0.01" placeholder="0.00">
+        </label>
+        <label>Currency
+          <select id="currency">
+            <option>USD</option>
+            <option>EUR</option>
+            <option>GBP</option>
+          </select>
+        </label>
+        <label>Note
+          <input type="text" id="note" maxlength="140" placeholder="Optional">
+        </label>
+        <p id="form-error" class="error" role="alert"></p>
+        <button type="submit">Add payment</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Payments</h2>
+        <select id="filter" aria-label="Filter by status">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div id="totals" class="totals"></div>
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Payee</th><th>Amount</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="payment-rows"></tbody>
+      </table>
+      <p id="empty" class="empty">No payments yet.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
