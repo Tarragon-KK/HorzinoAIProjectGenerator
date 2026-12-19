@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout slice dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Checkout slice</h1>
+    <p class="sub">Dashboard of nodes, connections and story</p>
+  </header>
+  <main>
+    <section id="summary" class="cards"></section>
+
+    <section>
+      <h2>Nodes</h2>
+      <div class="filters">
+        <label>Status
+          <select id="statusFilter">
+            <option value="all">All</option>
+            <option value="existing">Existing</option>
+            <option value="undefined">Undefined</option>
+          </select>
+        </label>
+      </div>
+      <div id="nodes" class="grid"></div>
+    </section>
+
+    <section>
+      <h2>Connections</h2>
+      <ul id="connections" class="list"></ul>
+    </section>
+
+    <section>
+      <h2>Story</h2>
+      <div id="story"></div>
+    </section>
+
+    <section>
+      <h2>Try the "Pay" step</h2>
+      <form id="payForm" class="pay">
+        <label>Payer <select id="payer"></select></label>
+        <label>Order amount <input id="amount" type="number" min="0.01" step="0.01" value="49.90" required></label>
+        <button type="submit">Pay</button>
+      </form>
+      <div id="receipts"></div>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
