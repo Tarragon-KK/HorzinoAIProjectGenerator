@@ -1,0 +1,60 @@
+name: AI Creator
+run-name: ai-creator ${{ inputs.requestId }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      requestId:
+        description: Request id (uuid)
+        type: string
+        required: true
+      payload:
+        description: Base64 JSON from the web app
+        type: string
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ai-creator-${{ inputs.requestId }}
+  cancel-in-progress: false
+
+jobs:
+  create:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          package-manager-cache: false
+
+      # The script reads the payload from the event file, so it is never written to the log.
+      - name: Validate request
+        run: node .github/scripts/ai-creator.mjs check
+
+      # Only this step has the AI key, and it has no GitHub token.
+      - name: Generate files
+        run: node .github/scripts/ai-creator.mjs generate
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          AI_MAX_FILES: ${{ vars.AI_MAX_FILES }}
+          AI_MAX_FILE_KB: ${{ vars.AI_MAX_FILE_KB }}
+
+      - name: Open draft pull request
+        run: node .github/scripts/ai-creator.mjs publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      # The app reads the failure's code from this step's name.
+      - name: ai-error ${{ env.AI_ERROR }}
+        if: failure()
+        run: exit 0
