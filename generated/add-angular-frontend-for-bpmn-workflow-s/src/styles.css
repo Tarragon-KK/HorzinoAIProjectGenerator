@@ -1,0 +1,17 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+main { max-width: 960px; margin: 0 auto; padding: 24px; }
+section { background: #fff; border-radius: 8px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+label { display: block; margin: 8px 0 4px; font-size: 14px; }
+input[type=text], input[type=number] { width: 100%; padding: 6px; box-sizing: border-box; }
+button { padding: 6px 12px; margin: 8px 6px 0 0; cursor: pointer; border: 1px solid #888; border-radius: 4px; background: #fff; }
+button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+.flow { display: flex; flex-wrap: wrap; gap: 6px; }
+.node { padding: 4px 8px; border-radius: 4px; font-size: 13px; border: 1px solid #ccc; }
+.start { background: #dcfce7; } .task { background: #e0e7ff; } .gateway { background: #fef9c3; }
+.end { background: #bbf7d0; } .terminate { background: #fecaca; } .datastore { background: #e5e7eb; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px; border-bottom: 1px solid #eee; vertical-align: top; }
+.status-paid { color: #15803d; font-weight: bold; }
+.status-rejected { color: #b91c1c; font-weight: bold; }
+.status-review { color: #a16207; font-weight: bold; }
+ol { margin: 0; padding-left: 18px; font-size: 12px; }
