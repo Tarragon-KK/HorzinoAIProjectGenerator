@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payments Framework</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Payments Framework</h1>
+    <p class="subtitle">Create, track and manage payments locally in your browser.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>New payment</h2>
+      <form id="payment-form" novalidate>
+        <label>Payer
+          <input type="text" id="payer" required placeholder="Alice">
+        </label>
+        <label>Payee
+          <input type="text" id="payee" required placeholder="Bob">
+        </label>
+        <div class="row">
+          <label>Amount
+            <input type="number" id="amount" required min="0.01" step="0.01" placeholder="0.00">
+          </label>
+          <label>Currency
+            <select id="currency">
+              <option>USD</option>
+              <option>EUR</option>
+              <option>GBP</option>
+              <option>JPY</option>
+            </select>
+          </label>
+        </div>
+        <label>Method
+          <select id="method">
+            <option value="card">Card</option>
+            <option value="bank_transfer">Bank transfer</option>
+            <option value="wallet">Wallet</option>
+          </select>
+        </label>
+        <label>Note
+          <input type="text" id="note" placeholder="Optional">
+        </label>
+        <p id="form-error" class="error" role="alert"></p>
+        <button type="submit">Create payment</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Payments</h2>
+        <select id="filter" aria-label="Filter by status">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+          <option value="failed">Failed</option>
+          <option value="refunded">Refunded</option>
+        </select>
+      </div>
+      <div id="totals" class="totals"></div>
+      <ul id="payment-list"></ul>
+      <p id="empty" class="empty">No payments yet.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
