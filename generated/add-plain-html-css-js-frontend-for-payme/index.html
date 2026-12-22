@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payments Framework</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Payments Framework</h1>
+    <p class="sub">A simple client-side payments workspace. Data is stored in your browser only.</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2>New payment</h2>
+      <form id="payment-form">
+        <label>Payer<input id="payer" required maxlength="60" placeholder="Alice"></label>
+        <label>Payee<input id="payee" required maxlength="60" placeholder="Bob's Shop"></label>
+        <label>Amount<input id="amount" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
+        <label>Currency
+          <select id="currency">
+            <option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option>
+          </select>
+        </label>
+        <label>Method
+          <select id="method">
+            <option value="card">Card</option>
+            <option value="bank">Bank transfer</option>
+            <option value="wallet">Wallet</option>
+          </select>
+        </label>
+        <label class="wide">Note<input id="note" maxlength="120" placeholder="Optional"></label>
+        <button type="submit">Create payment</button>
+      </form>
+      <p id="form-error" class="error" hidden></p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Payments</h2>
+        <select id="filter">
+          <option value="all">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+          <option value="failed">Failed</option>
+          <option value="refunded">Refunded</option>
+        </select>
+      </div>
+      <div id="summary" class="summary"></div>
+      <table>
+        <thead>
+          <tr><th>Date</th><th>Payer</th><th>Payee</th><th>Amount</th><th>Method</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="payments"></tbody>
+      </table>
+      <p id="empty" class="muted">No payments yet.</p>
+      <button id="clear" class="secondary">Clear all</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
